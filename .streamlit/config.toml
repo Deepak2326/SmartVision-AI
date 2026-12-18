@@ -1,0 +1,18 @@
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "dark"
+backgroundColor = "#090E17"
+secondaryBackgroundColor = "#141D2B"
+primaryColor = "#22D3EE"
+textColor = "#F1F5F9"
+borderColor = "#263244"
+greenColor = "#10B981"
+baseRadius = "0.85rem"
+buttonRadius = "0.6rem"
+showSidebarBorder = true
+
+[theme.sidebar]
+backgroundColor = "#0E1623"
+secondaryBackgroundColor = "#141D2B"

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 280" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="a">
+      <stop stop-color="#22d3ee" stop-opacity=".66"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="b">
+      <stop stop-color="#818cf8" stop-opacity=".78"/>
+      <stop offset="1" stop-color="#6366f1" stop-opacity="0"/>
+    </linearGradient>
+    <g id="wave" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-dasharray=".3 5">
+      <path d="M-5 48 C90 36 150 310 410 134"/>
+      <path d="M-5 55 C93 45 149 300 410 136"/>
+      <path d="M-5 62 C96 54 148 290 410 138"/>
+      <path d="M-5 69 C99 63 147 280 410 140"/>
+      <path d="M-5 76 C102 72 146 270 410 142"/>
+      <path d="M-5 83 C105 81 145 260 410 144"/>
+      <path d="M-5 90 C108 90 144 250 410 146"/>
+      <path d="M-5 97 C111 99 143 240 410 148"/>
+      <path d="M-5 104 C114 108 142 230 410 150"/>
+      <path d="M-5 111 C117 117 141 220 410 152"/>
+      <path d="M-5 118 C120 126 140 210 410 154"/>
+      <path d="M-5 125 C123 135 139 200 410 156"/>
+      <path d="M-5 132 C126 144 138 190 410 158"/>
+      <path d="M-5 139 C129 153 137 180 410 160"/>
+      <path d="M-5 146 C132 162 136 170 410 162"/>
+      <path d="M-5 153 C135 171 135 160 410 164"/>
+      <path d="M-5 160 C138 180 134 150 410 166"/>
+      <path d="M-5 167 C141 189 133 140 410 168"/>
+      <path d="M-5 174 C144 198 132 130 410 170"/>
+      <path d="M-5 181 C147 207 131 120 410 172"/>
+      <path d="M-5 188 C150 216 130 110 410 174"/>
+      <path d="M-5 195 C153 225 129 100 410 176"/>
+      <path d="M-5 202 C156 234 128 90 410 178"/>
+      <path d="M-5 209 C159 243 127 80 410 180"/>
+      <path d="M-5 216 C162 252 126 70 410 182"/>
+      <path d="M-5 223 C165 261 125 60 410 184"/>
+      <path d="M-5 230 C168 270 124 50 410 186"/>
+      <path d="M-5 237 C171 279 123 40 410 188"/>
+    </g>
+  </defs>
+  <use xlink:href="#wave" stroke="url(#a)"/>
+  <use xlink:href="#wave" transform="translate(1000 289) scale(-1 -1)" stroke="url(#b)"/>
+</svg>
