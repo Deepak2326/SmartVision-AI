@@ -12,6 +12,7 @@ from streamlit_webrtc import webrtc_streamer
 import ui
 from analytics import show_analytics
 from detector import detect_objects, model
+from vercel_analytics import inject_vercel_analytics
 
 
 def process_video(video_bytes, confidence, iou):
@@ -221,6 +222,7 @@ def show_webcam(confidence, iou):
 
 def main():
     ui.setup_page()
+    inject_vercel_analytics()
     mode, confidence, iou = ui.sidebar(len(model.names))
     ui.show_header(model)
     ui.workspace_title(mode)
