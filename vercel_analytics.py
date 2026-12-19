@@ -34,7 +34,11 @@ def inject_vercel_analytics(mode="auto"):
         - In production, events are sent to Vercel's analytics endpoint
     """
     # Vercel Analytics script with vanilla JavaScript integration
-    # This uses the production script for automatic environment detection
+    # This follows the official Vercel documentation for manual script injection
+    # Reference: https://vercel.com/docs/analytics/quickstart
+    
+    # Initialize the analytics queue before loading the script
+    # This allows configuration calls to be queued before the script loads
     analytics_script = """
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -42,7 +46,7 @@ def inject_vercel_analytics(mode="auto"):
     <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
     """
     
-    # For development mode, use the debug script
+    # For development mode, use the debug script for console logging
     if mode == "development":
         analytics_script = """
         <script>

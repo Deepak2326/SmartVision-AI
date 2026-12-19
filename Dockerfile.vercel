@@ -19,7 +19,7 @@ RUN python -m pip install torch torchvision --index-url https://download.pytorch
 COPY requirements.txt ./
 RUN python -m pip install -r requirements.txt && python -m pip check
 
-COPY app.py detector.py ui.py analytics.py ./
+COPY app.py detector.py ui.py analytics.py vercel_analytics.py ./
 COPY assets/ ./assets/
 COPY .streamlit/config.toml ./.streamlit/config.toml
 COPY models/yolov8n.pt ./models/yolov8n.pt
