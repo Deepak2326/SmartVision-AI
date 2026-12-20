@@ -11,6 +11,7 @@ from streamlit_webrtc import webrtc_streamer
 
 import ui
 from analytics import show_analytics
+from video_upload import upload_video
 from detector import detect_objects, model
 
 
@@ -69,7 +70,7 @@ def process_video(video_bytes, confidence, iou):
 
 
 def show_image(confidence, iou):
-    uploaded_file = ui.upload("Image")
+    uploaded_file = ui.upload_image()
     left, right = st.columns(2)
     with left:
         original = ui.preview("Original image", "image")
@@ -108,7 +109,7 @@ def show_image(confidence, iou):
 
 
 def show_video(confidence, iou):
-    uploaded_video = ui.upload("Video")
+    uploaded_video = upload_video()
     left, right = st.columns(2)
     with left:
         original = ui.preview("Original video", "movie")
@@ -224,6 +225,10 @@ def main():
     mode, confidence, iou = ui.sidebar(len(model.names))
     ui.show_header(model)
     ui.workspace_title(mode)
+
+    if mode != "Video":
+        st.session_state.pop("video_upload", None)
+        st.session_state.pop("video_upload_error", None)
 
     if mode == "Image":
         show_image(confidence, iou)

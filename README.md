@@ -74,6 +74,7 @@ The bar chart shows counts by class. The donut chart shows each class's share of
 
 ## Video and webcam notes
 
+- **Video uploads** — The uploader sends 768 KiB chunks over the current Streamlit connection. The server checks the order and length of each chunk before enabling **Start Detection**. Keep the tab open until the file shows **Ready**. Use **Cancel** to stop a transfer or **Remove** to choose another file. The default file limit is 200 MiB. Large clips can still exceed a hosted session's memory or processing time.
 - **Saved results** — Streamlit keeps the latest processed video in the current session. Its preview and downloads appear when the uploaded file and both thresholds match that result. Download it before processing another clip or ending the session.
 - **Video export** — The app processes every frame and writes a silent MP4. Longer clips take more time and memory, especially on CPU.
 - **Live performance** — Processing FPS is calculated from the time spent converting and analyzing the current frame. Camera capture and network delays can affect the frame rate you see.
@@ -85,6 +86,7 @@ The bar chart shows counts by class. The donut chart shows each class's share of
 | --- | --- |
 | [`app.py`](app.py) | Streamlit entry point, image and video workflows, session state, and WebRTC callback |
 | [`detector.py`](detector.py) | Loads YOLOv8 Nano, runs predictions, and returns annotations and confidence scores |
+| [`video_upload.py`](video_upload.py) | Video transfer, validation, and per-session assembly using the uploader in `assets/` |
 | [`ui.py`](ui.py) | Header, sidebar, upload controls, and preview cards |
 | [`analytics.py`](analytics.py) | pandas summaries, Plotly charts, detection table, and CSV export |
 | [`assets/`](assets/) | Dashboard CSS, logo, and SVG illustrations |

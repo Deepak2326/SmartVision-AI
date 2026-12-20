@@ -1,0 +1,22 @@
+<div class="sv-uploader">
+  <div class="sv-drop">
+    <input type="file" accept=".mp4,.avi,.mov" aria-label="Upload a video" hidden>
+    <div class="sv-cloud" aria-hidden="true"></div>
+    <strong>Drag and drop your video here</strong>
+    <span class="sv-types"></span>
+    <button class="sv-select" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/>
+      </svg>Upload
+    </button>
+  </div>
+  <div class="sv-transfer" hidden>
+    <div class="sv-file">
+      <strong></strong>
+      <span role="status"></span>
+      <progress aria-label="Video upload progress"></progress>
+    </div>
+    <button type="button" class="sv-remove">Cancel</button>
+  </div>
+  <div role="alert"></div>
+</div>

@@ -73,12 +73,10 @@ def workspace_title(mode):
     st.html(f'<div class="workspace"><h1>{title}</h1><p>{description}</p></div>')
 
 
-def upload(mode):
-    image = mode == "Image"
+def upload_image():
     return st.file_uploader(
-        "Upload an image" if image else "Upload a video",
-        type=["jpg", "jpeg", "png"] if image else ["mp4", "avi", "mov"],
-        key=f"upload-{mode.lower()}", label_visibility="collapsed",
+        "Upload an image", type=["jpg", "jpeg", "png"],
+        key="upload-image", label_visibility="collapsed",
     )
 
 

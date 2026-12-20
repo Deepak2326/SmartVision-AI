@@ -125,7 +125,7 @@
   border: 1px solid var(--line);
   transition: border-color .18s, background-color .18s;
 }
-.stApp [data-testid="stFileUploaderDropzone"]:has([data-testid="stFileUploaderDropzoneInstructions"]) {
+.stApp [data-testid="stFileUploaderDropzone"]:has([data-testid="stFileUploaderDropzoneInstructions"]), .stApp .sv-drop {
   background: var(--signal) center / 100% 100% no-repeat,
     radial-gradient(ellipse at 50% 0%, #22d3ee0b, transparent 65%),
     linear-gradient(120deg,#101f30,#111827);
@@ -149,7 +149,7 @@
   max-width: 100%;
   color: var(--muted);
 }
-.stApp [data-testid="stFileUploaderDropzoneInstructions"]::before {
+.stApp [data-testid="stFileUploaderDropzoneInstructions"]::before, .sv-cloud {
   content: "";
   width: 68px;
   height: 68px;
@@ -166,9 +166,40 @@
   letter-spacing: -.02em;
   margin-bottom: .32rem;
 }
-.st-key-upload-video [data-testid="stFileUploaderDropzoneInstructions"] > div::before {
-  content: "Drag and drop your video here";
+/* Keep the video transfer component visually aligned with the image uploader. */
+.sv-uploader [hidden] { display: none !important; }
+.sv-drop { cursor: pointer; border-radius: .85rem; transition: border-color .18s; }
+.stApp .sv-drop:is(.over,:hover,:focus-within) { border-color: var(--cyan); }
+.sv-drop strong { font-size: 1.13rem; font-weight: 600; letter-spacing: -.02em; }
+.sv-types, .sv-file span { font-size: .84rem; color: var(--muted); }
+.sv-uploader button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .5rem 1rem;
+  border-radius: .6rem;
+  cursor: pointer;
+  font-size: .9rem;
+  color: inherit;
+  background: #101927;
+  border: 1px solid #39475b;
 }
+.sv-uploader button:hover { filter: brightness(1.12); border-color: var(--cyan); }
+.sv-select { margin-top: .75rem; }
+.sv-transfer {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  background: var(--panel);
+  border-radius: .85rem;
+  border: 1px solid var(--line);
+  padding: .85rem 1rem;
+}
+.sv-file { display: grid; flex: 1; min-width: 0; gap: .3rem; }
+.sv-file strong { overflow-wrap: anywhere; font-size: .9rem; }
+.sv-file progress { width: 100%; height: .5rem; accent-color: var(--cyan); }
+.sv-uploader [role="alert"]:not(:empty) { color: #fda4af; padding-top: .75rem; }
 .stApp [data-testid="stFileUploaderDropzoneInstructions"] span {
   color: var(--muted);
   white-space: normal;
@@ -179,6 +210,7 @@
   margin-top: .55rem;
 }
 .stApp [data-testid="stFileUploaderDropzone"]:has([data-testid="stFileUploaderDropzoneInstructions"]) button,
+.stApp .sv-select,
 .stApp button[kind="primary"] {
   color: #061723;
   font-weight: 650;
@@ -245,7 +277,7 @@
   .workspace { margin-top: .25rem; }
 }
 @media (max-width: 560px) {
-  .stApp [data-testid="stFileUploaderDropzone"]:has([data-testid="stFileUploaderDropzoneInstructions"]) {
+  .stApp [data-testid="stFileUploaderDropzone"]:has([data-testid="stFileUploaderDropzoneInstructions"]), .stApp .sv-drop {
     background-size: 140% 100%, cover, cover;
     min-height: 240px;
     padding: 1.25rem .5rem;
